@@ -52,3 +52,17 @@ Either route is fine --- say in the report which you used.
 
 Those three numbers go into `manifest.yaml -> findings`; the rest of the work is
 on the task sheet. Hand in the workflow as `.knwf` -- it counts as code.
+
+
+## M2: writing the cleaned table
+
+Your cleaning log is the spec; the workflow is the execution. Apply it with
+`Rule Engine`, `Missing Value` and `Row Filter` nodes, then:
+
+```
+... -> CSV Writer     clean_flat.csv
+```
+
+Keep the raw rows reconstructable: mark them (`Rule Engine` writing a status
+column) or send them to a second file with a `Row Splitter` -- a plain `Row Filter`
+leaves no trace. Say in the report which you did.

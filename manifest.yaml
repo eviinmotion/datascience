@@ -1,8 +1,8 @@
 # Read by check_submission.py -- keep the keys as they are.
-# Format: HANDIN.pdf §5. The numbers: the box at the end of M1_sheet.pdf.
+# Format: HANDIN.pdf §5. The numbers: the box at the end of M2_sheet.pdf.
 group: G00                      # your group id from the group mail (BSED: B01, ...)
 slice_id: S00                   # your slice id from the group mail
-milestone: M1
+milestone: M2
 submitted_by: 000000            # matrikel of whoever uploads
 
 # One entry per member; responsible_for in your own words -- the oral asks about it.
@@ -22,9 +22,25 @@ findings:
   orders: 0
   customers: 0
   linetotal_median: 0
-  mean_over_median: 0
-  iqr_outliers_lines: 0
-  iqr_outliers_orders: 0
-  lines_online: 0
-  lines_reseller: 0
-  months_covered: 0
+# Checked against YOUR clean_flat.csv, not against anyone else's.
+cleaned:
+  rows: 0                       # data rows in clean_flat.csv, without the header
+  columns: 0                    # columns in it
+  median_of: <column>           # any numeric column of your cleaned table
+  median: 0.0                   # that column's median
+
+# Must add up with each other and with your files; there is no reference value.
+cleaning:
+  rows_in: 0                    # order lines your slice started with
+  rows_removed: 0               # summed over the decisions that remove rows
+  rows_out: 0                   # must equal cleaned.rows, and rows_in - rows_removed
+
+matrix:
+  objects: 0                    # rows of your feature matrix
+  features: 0                   # columns of it
+  dropped_because: ""           # only if objects < customers in clean_flat.csv: why
+
+clusters:
+  k: 0                          # never compared with anything
+  sizes: [0, 0]                 # one count per cluster
+  unassigned: 0                 # objects your method left without a label, if any
